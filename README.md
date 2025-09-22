@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Behavior-Driven Task Management Platform
 
 A comprehensive task management application with integrated behavioral analytics, built based on the project specifications from the Excel file analysis.
@@ -306,3 +307,6 @@ For support and questions:
 **Built with ❤️ using Django, Streamlit, and modern web technologies**
 
 
+=======
+# TaskFlowPro
+>>>>>>> 54121ad621268ac3967d296fdf8c975be442ec97
