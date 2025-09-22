@@ -1,0 +1,168 @@
+{
+  "project_name": "Behavior-Driven Task Management Platform",
+  "problem_statement": "Existing task management solutions such as Atlassian's Jira/Trello/GitHub's Project Boards focus on scheduling and notifications but provide little insight into how users actually work.\n\nThe lack of built-in analytics means users must manually assess their work patterns, which is time-consuming and imprecise. Without visibility into user behavior, individuals and teams may overlook inefficiencies or productivity bottlenecks.",
+  "project_objective": "The objective is to develop a functional prototype of a web-based task management application with integrated behavioral data tracking to provide teams with unique productivity insights.\n\nProject Features:\n* Creating - Editing - Managing Tasks\n* Capture relevant user activity data\n* Generate actionable insights (e.g., usage dashboards, personalized tips) aimed at optimizing how users plan and complete their workload",
+  "requirements": [
+    "User authentication and authorization system",
+    "Task creation, editing, and management interface",
+    "Real-time behavioral data tracking",
+    "Analytics dashboard with key metrics",
+    "User role management (Scrum Master/Employee)",
+    "Task status tracking and notifications",
+    "Progress monitoring and reporting",
+    "Responsive web interface",
+    "Data persistence and storage",
+    "API for future integrations"
+  ],
+  "features": {
+    "user_management": [
+      {
+        "name": "User Registration",
+        "description": "Login Details ",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Profile Management",
+        "description": "Scrum Master/Employee",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Access",
+        "description": "Refer Roles and Permission section",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Record User Interactions",
+        "description": "Task Edits [Date and Time] - Status Update - Time Spent",
+        "status": "Not_Started"
+      }
+    ],
+    "task_management": [
+      {
+        "name": "Task Creation",
+        "description": "Task Name - Creator Name - Task Creation Date/Time",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Categorization ",
+        "description": "New Development/Modification",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Task Status ",
+        "description": "Refer Task Card Collaboration Features",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Task Deadline",
+        "description": "Date",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Task Notification ",
+        "description": "Details with Task Status - Task Deadline",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Daily summaries",
+        "description": "Provide a button to generate daily summary post meeting and dashboard update",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Focus reminders",
+        "description": "Send Email notifications to employees",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Optimal scheduling",
+        "description": "Schedule the tasks based on Complexity",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Responsive, intuitive front-end interface",
+        "description": "Task Lists ",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Perform comprehensive testing and prepare a deployable prototype as a proof of concept",
+        "description": "",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Scrum Master",
+        "description": "Employee",
+        "status": "Status "
+      },
+      {
+        "name": "Can create and configure projects",
+        "description": "Can see and access only the projects to which they belong",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Can oversee the workflow and status of each task",
+        "description": "Can  update the status or details of tasks assigned to them",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Can assign tasks to employees",
+        "description": "Can also add comments and attachments to their tasks.",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Status [ To Do - In Progress - Review - Done",
+        "description": "Users can drag and drop cards between columns to \nupdate a task’s status ",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Card Feature(s)",
+        "description": "activity log (history) that automatically records all updates – including status changes, comments, and edits – to provide a clear audit trail of the task’s progress",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Front-end",
+        "description": "A modern JavaScript framework React will be used to build the user interface. ",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Back-end",
+        "description": "A server-side framework Python with Django will handle business logic and data management.",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Database",
+        "description": "A database system PostgreSQL will store task data, user profiles, and analytics records",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Data Processing & Visualization",
+        "description": "Libraries such as Pandas (for data processing) and Chart.js or D3.js (for charts/graphs) will be used to analyze and display behavioral data.",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Dev Tools & Deployment:",
+        "description": "Standard development tools (Git for version control, RESTful APIs) and cloud deployment platforms (e.g. Heroku or AWS) will be utilized",
+        "status": "Not_Started"
+      }
+    ],
+    "analytics": [
+      {
+        "name": "Build a dashboard displaying key metrics",
+        "description": "Total No.of Tasks",
+        "status": "Not_Started"
+      },
+      {
+        "name": "Monitors overall progress via dashboards of all employees",
+        "description": "Update and log work on those Issues/Tasks",
+        "status": "Not_Started"
+      }
+    ],
+    "collaboration": [
+      {
+        "name": "Add or Remove team members",
+        "description": "Can create new task cards",
+        "status": "Not_Started"
+      }
+    ]
+  },
+  "development_status": {}
+}

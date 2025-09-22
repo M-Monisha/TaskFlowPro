@@ -1,0 +1,293 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Dashboard | TaskFlow Pro Administration{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>TaskFlow Pro Dashboard</h1>
+    
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <h3>{{ total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-content">
+                <h3>{{ total_tasks }}</h3>
+                <p>Total Tasks</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div class="stat-content">
+                <h3>{{ total_projects }}</h3>
+                <p>Total Projects</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts and Data -->
+    <div class="dashboard-grid">
+        <!-- Task Status Distribution -->
+        <div class="dashboard-card">
+            <h2>Task Status Distribution</h2>
+            <div class="chart-container">
+                {% for status in task_status %}
+                <div class="status-item">
+                    <span class="status-badge status-{{ status.status }}">{{ status.status|title }}</span>
+                    <span class="status-count">{{ status.count }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- User Role Distribution -->
+        <div class="dashboard-card">
+            <h2>User Role Distribution</h2>
+            <div class="chart-container">
+                {% for role in user_roles %}
+                <div class="role-item">
+                    <span class="role-name">{{ role.role|title }}</span>
+                    <span class="role-count">{{ role.count }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="dashboard-grid">
+        <!-- Recent Tasks -->
+        <div class="dashboard-card">
+            <h2>Recent Tasks</h2>
+            <div class="recent-items">
+                {% for task in recent_tasks %}
+                <div class="recent-item">
+                    <div class="item-info">
+                        <strong>{{ task.title }}</strong>
+                        <p>Project: {{ task.project.name|default:"No Project" }}</p>
+                        <p>Assigned to: {{ task.assigned_to.username|default:"Unassigned" }}</p>
+                    </div>
+                    <div class="item-meta">
+                        <span class="status-badge status-{{ task.status }}">{{ task.status|title }}</span>
+                        <small>{{ task.created_at|date:"M d, Y" }}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Recent Users -->
+        <div class="dashboard-card">
+            <h2>Recent Users</h2>
+            <div class="recent-items">
+                {% for user in recent_users %}
+                <div class="recent-item">
+                    <div class="item-info">
+                        <strong>{{ user.username }}</strong>
+                        <p>{{ user.first_name }} {{ user.last_name }}</p>
+                        <p>{{ user.email }}</p>
+                    </div>
+                    <div class="item-meta">
+                        <span class="role-badge">{{ user.role|title }}</span>
+                        <small>{{ user.date_joined|date:"M d, Y" }}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+            <a href="{% url 'admin:users_user_add' %}" class="action-btn">
+                <i class="icon-user-plus"></i>
+                Add New User
+            </a>
+            <a href="{% url 'admin:tasks_task_add' %}" class="action-btn">
+                <i class="icon-task-plus"></i>
+                Add New Task
+            </a>
+            <a href="{% url 'admin:tasks_project_add' %}" class="action-btn">
+                <i class="icon-project-plus"></i>
+                Add New Project
+            </a>
+            <a href="{% url 'admin:admin_analytics' %}" class="action-btn">
+                <i class="icon-analytics"></i>
+                View Analytics
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.dashboard-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-content h3 {
+    font-size: 2rem;
+    margin: 0;
+    color: #2d3748;
+}
+
+.stat-content p {
+    margin: 0;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dashboard-card h2 {
+    margin-top: 0;
+    color: #2d3748;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-item, .role-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.recent-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    border-left: 4px solid #667eea;
+}
+
+.item-info strong {
+    color: #2d3748;
+}
+
+.item-info p {
+    margin: 5px 0;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.item-meta {
+    text-align: right;
+}
+
+.item-meta small {
+    color: #a0aec0;
+    display: block;
+    margin-top: 5px;
+}
+
+.quick-actions {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    color: white;
+}
+
+.role-badge {
+    background: #667eea;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+</style>
+{% endblock %}
+
+
